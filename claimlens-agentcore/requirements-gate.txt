@@ -1,0 +1,6 @@
+# DeepEval gate (dev/CI only — never in the runtime image).
+# Install AFTER the project:  pip install -r requirements-gate.txt
+# deepeval 4.3.4 requires click<8.4; pip resolves that in this second
+# step. huggingface-hub uses click only for its CLI; every library
+# path used here is verified working in the resulting set.
+deepeval==4.3.4

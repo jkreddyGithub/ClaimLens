@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimLens — The Simple Picture</title>
+<style>
+  :root{
+    --ink:#1a2233; --muted:#5b6b82; --line:#d7dee8; --bg:#f4f6fa; --card:#ffffff;
+    --in:#2563eb; --policy:#7c3aed; --rules:#d97706; --gate:#dc2626; --pay:#0e7490;
+    --fast:#059669; --adj:#d97706; --esc:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 56px}
+  h1{font-size:34px;margin:0 0 6px;text-align:center}
+  .sub{color:var(--muted);font-size:17px;margin:0 0 30px;text-align:center;line-height:1.5}
+
+  .step{background:var(--card);border:1px solid var(--line);border-left:8px solid #999;border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:flex-start}
+  .step .num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#eef2f7;color:var(--ink);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step h2{margin:2px 0 4px;font-size:21px}
+  .step p{margin:0;font-size:16px;color:var(--muted);line-height:1.55}
+  .step p b{color:var(--ink)}
+  .s1{border-left-color:var(--in)} .s2{border-left-color:var(--policy)}
+  .s3{border-left-color:var(--rules)} .s4{border-left-color:var(--gate)} .s5{border-left-color:var(--pay)}
+  .arrow{text-align:center;font-size:26px;color:#94a3b8;line-height:1;padding:8px 0}
+
+  .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .r{background:#fdf6e9;border:1px solid #f0dcb0;border-radius:999px;padding:5px 14px;font-size:14.5px;font-weight:600;color:#92400e}
+
+  .buckets{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .b{flex:1 1 180px;border-radius:10px;padding:12px 14px;color:#fff}
+  .b b{font-size:17px;display:block}
+  .b span{font-size:14px;opacity:.93;line-height:1.45;display:block;margin-top:2px}
+  .b.fast{background:var(--fast)} .b.adj{background:var(--adj)} .b.esc{background:var(--esc)}
+
+  .safety{margin-top:34px;background:#f0fdf4;border:1.5px solid #86c79b;border-radius:12px;padding:20px 24px;text-align:center}
+  .safety h2{margin:0 0 8px;font-size:20px;color:#166534}
+  .safety p{margin:0;font-size:16.5px;line-height:1.6;color:#14532d}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>ClaimLens — The Simple Picture</h1>
+  <p class="sub">An insurance claim comes in. ClaimLens sorts it, explains it,<br>and waits for a person to say yes before anything happens.</p>
+
+  <div class="step s1">
+    <div class="num">1</div>
+    <div>
+      <h2>A claim comes in</h2>
+      <p>A customer reports a problem — <b>"my car was in an accident."</b><br>
+      That first report is called the <b>FNOL</b> (First Notice of Loss). It is simply the claim form arriving.</p>
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step s2">
+    <div class="num">2</div>
+    <div>
+      <h2>The computer checks the policy</h2>
+      <p>It looks up the customer's insurance policy and their past claims.<br>
+      If the policy can't be found, the claim is marked <b>"needs a closer look"</b> — the computer never makes up missing information.</p>
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step s3">
+    <div class="num">3</div>
+    <div>
+      <h2>Five fixed rules check the claim</h2>
+      <p>Plain yes-or-no checks. No AI judgement here — the same claim always gets the same result.</p>
+      <div class="rules">
+        <span class="r">Is it covered?</span>
+        <span class="r">Was anyone injured?</span>
+        <span class="r">Reported late?</span>
+        <span class="r">Amount too big?</span>
+        <span class="r">Fraud signs?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step s4">
+    <div class="num">4</div>
+    <div>
+      <h2>The claim is sorted into one of three buckets</h2>
+      <p>The AI then writes a short explanation of <b>why</b> — with references to the policy wording. The AI explains. It does not decide.</p>
+      <div class="buckets">
+        <div class="b fast"><b>Fast Track</b><span>No rule fired. Simple claim, can move quickly.</span></div>
+        <div class="b adj"><b>Adjuster Reviews</b><span>Something needs a person's eyes before it moves.</span></div>
+        <div class="b esc"><b>Escalate</b><span>Not covered, an injury, or fraud signs — a senior person takes it.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <div class="step s5">
+    <div class="num">5</div>
+    <div>
+      <h2>A person approves — then, and only then, money moves</h2>
+      <p>The system stops and waits. A human reads the sorted claim and the explanation, and approves or rejects it.<br>
+      Approve it twice? Refused. Reject it? Nothing is ever paid. Change the claim after approval? The approval no longer counts.</p>
+    </div>
+  </div>
+
+  <div class="safety">
+    <h2>The whole idea, in one line</h2>
+    <p><b>Rules decide. The AI only explains. A human approves. Nothing is paid automatically.</b><br>
+    Everything else in the big diagram is just machinery that protects those four promises.</p>
+  </div>
+
+</div>
+</body>
+</html>

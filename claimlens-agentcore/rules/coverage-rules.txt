@@ -1,0 +1,20 @@
+# ClaimLens coverage rules — versioned rule file
+# The C1-C5 engine in claimlens_core reads every threshold from this file.
+# A coverage-guide update is a data change here, not a code change.
+version = 2026.1
+
+# C2 Timeliness: reported more than this many days after the incident.
+late_report_days = 30
+
+# C4 Amount: estimate at or below the policy deductible -> below-deductible;
+# estimate above the policy limit -> exceeds-limit. (Comparisons use the
+# per-policy deductible/limit from the policy store; no constants here.)
+
+# C5 Fraud indicators:
+# - duplicate: same policy_number + incident_date already in claim history
+# - theft claim with no police_report_id
+# - estimate just below the auto-approval threshold (splitting signal):
+#   auto_approval_threshold * (1 - near_threshold_band_pct/100)
+#       <= estimated_amount < auto_approval_threshold
+auto_approval_threshold = 1000
+near_threshold_band_pct = 10

@@ -1,0 +1,28 @@
+# Python
+.venv/
+.venv-verify/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.deepeval/
+
+# Java / Maven
+target/
+.m2/
+
+# Node
+node_modules/
+
+# Secrets / local env
+.env
+.env.*
+
+# Logs and generated runtime artifacts
+*.log
+**/audit-log*.json
+**/runs/
+**/run-output/
+
+# OS / editor
+.DS_Store

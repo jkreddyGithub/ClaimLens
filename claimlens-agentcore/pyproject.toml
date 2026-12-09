@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimlens-agentcore"
+version = "1.0.0"
+description = "ClaimLens — AWS Bedrock / AgentCore edition. Same FNOL triage spec as the Python and Spring AI editions: deterministic rules decide, the LLM explains with citations, a fingerprint-bound human gate stands before any (simulator) action. Packaged for Amazon Bedrock AgentCore Runtime; Bedrock Knowledge Bases for retrieval; Bedrock Converse for explanations. Default profile runs fully offline (stub explainer, local MiniLM retriever)."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.163.1",
+    "uvicorn==0.54.0",
+    "pydantic==2.14.3",
+    "langgraph==1.2.22",
+    "langchain==1.5.0",
+    "langchain-community==0.4.2",
+    "sentence-transformers==6.3.0",
+    "mcp==2.3.0",
+    "pytest==9.2.0",
+    "httpx==0.28.1",
+    # AgentCore edition additions:
+    "boto3==1.44.4",
+    "bedrock-agentcore==1.26.0",
+]
+
+# The DeepEval gate is a separate install step ON PURPOSE: deepeval
+# 4.3.4's metadata requires click<8.4 while huggingface-hub (used by
+# sentence-transformers/transformers) requires click>=8.4.2, so no
+# single joint resolution exists. Install the project first, then:
+#   pip install -e ".[gate]"
+# pip then sets click<8.4 for deepeval; huggingface-hub uses click
+# only for its CLI, and every library path used here is verified
+# working in the resulting set (see README "Install ALL packages").
+[project.optional-dependencies]
+gate = ["deepeval==4.3.4"]
+
+[tool.setuptools]
+packages = [
+    "claimlens_core",
+    "claimlens_rag",
+    "claimlens_mcp",
+    "claimlens_agents",
+    "claimlens_api",
+    "claimlens_evals",
+    "claimlens_bedrock",
+    "claimlens_agentcore",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+    "claimlens_core/tests",
+    "claimlens_rag/tests",
+    "claimlens_mcp/tests",
+    "claimlens_agents/tests",
+    "claimlens_bedrock/tests",
+    "claimlens_agentcore/tests",
+    "claimlens_api/tests",
+    "claimlens_evals/tests",
+]

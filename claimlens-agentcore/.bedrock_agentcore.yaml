@@ -1,0 +1,33 @@
+# Bedrock AgentCore starter-toolkit configuration for ClaimLens.
+#
+# This is the file `agentcore configure` generates and
+# `agentcore launch` consumes (bedrock-agentcore-starter-toolkit).
+# It is checked in so the deployment shape is reviewable; the two
+# placeholder values below MUST be replaced for your account (the
+# configure step does this interactively — see README "Deploy
+# runbook", step 4). agent_id / agent_arn are filled in by
+# `agentcore launch` after the first deployment.
+default_agent: claimlens
+agents:
+  claimlens:
+    name: claimlens
+    entrypoint: claimlens_agentcore/app.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      # PLACEHOLDER: the IAM execution role the runtime assumes.
+      # Created in runbook step 2.
+      execution_role: arn:aws:iam::<ACCOUNT_ID>:role/ClaimLensAgentCoreExecutionRole
+      region: us-east-1
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+    bedrock_agentcore:
+      agent_id: null
+      agent_arn: null
+    memory:
+      mode: DISABLED
+    identity: {}
+    oauth_configuration: null
+    authorizer_configuration: null

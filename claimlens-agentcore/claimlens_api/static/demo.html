@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClaimLens — FNOL Claims Triage</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1100px; padding: 0 1rem; color: #1a1a2e; }
+  h1 { margin-bottom: 0.2rem; }
+  .sub { color: #555; margin-top: 0; }
+  button { padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid #345; background: #24507a; color: #fff; cursor: pointer; }
+  button.secondary { background: #eee; color: #222; border-color: #999; }
+  button.reject { background: #8a2a2a; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccd; padding: 0.45rem 0.55rem; vertical-align: top; text-align: left; }
+  th { background: #eef2f7; }
+  .badge { padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+  .FAST_TRACK { background: #d7f0d7; }
+  .ADJUSTER_REVIEW { background: #fdf0c0; }
+  .ESCALATE { background: #f8d2d2; }
+  .flags { font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  .cite { color: #24507a; font-size: 0.8rem; }
+  .partial { color: #b35c00; font-weight: 600; }
+  pre { background: #f6f6f9; border: 1px solid #ddd; padding: 0.8rem; overflow: auto; max-height: 320px; font-size: 0.78rem; }
+  .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+  #tallies { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>ClaimLens</h1>
+<p class="sub">FNOL claims triage — deterministic rules decide, the model only explains.
+Actions are <strong>simulator-only</strong>; data is synthetic. Nothing executes without a human approval bound to the claim's fingerprint.</p>
+
+<div class="row">
+  <button id="runBtn">Run sample batch</button>
+  <button id="smokeBtn" class="secondary">Run eval smoke</button>
+  <button id="graphBtn" class="secondary">Show agent graph</button>
+  <span id="tallies"></span>
+</div>
+
+<div id="claims"></div>
+<h3>Audit trail</h3>
+<pre id="audit">(run a batch to see the append-only audit trail)</pre>
+<h3>Output</h3>
+<pre id="out"></pre>
+
+<script>
+let currentRun = null;
+
+async function refresh() {
+  if (!currentRun) return;
+  const res = await fetch(`/api/runs/${currentRun}/claims`);
+  const data = await res.json();
+  const t = data.tallies;
+  document.getElementById('tallies').textContent =
+    `run ${currentRun} — FAST_TRACK ${t.FAST_TRACK} · ADJUSTER_REVIEW ${t.ADJUSTER_REVIEW} · ESCALATE ${t.ESCALATE} · flagged ${t.flagged} · partial ${t.partial}`;
+  const rows = data.claims.map(c => `
+    <tr>
+      <td>${c.claim_id}${c.partial ? ' <span class="partial">partial</span>' : ''}</td>
+      <td>${c.claim_type}<br><span class="cite">${c.policy_number}</span></td>
+      <td class="flags">${c.flags.map(f => f.code + ' ' + f.kind).join('<br>') || '—'}</td>
+      <td><span class="badge ${c.disposition}">${c.disposition || ''}</span></td>
+      <td>${c.status}</td>
+      <td>${c.explanation || ''}<br><span class="cite">citations: ${c.citations.map(x => '[' + x + ']').join(' ')}</span></td>
+      <td>
+        <button onclick="decide('${c.claim_id}','approve')" ${c.status === 'AWAITING_APPROVAL' ? '' : 'disabled'}>Approve</button>
+        <button class="reject" onclick="decide('${c.claim_id}','reject')" ${c.status === 'AWAITING_APPROVAL' ? '' : 'disabled'}>Reject</button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('claims').innerHTML =
+    `<table><tr><th>Claim</th><th>Type / policy</th><th>Flags</th><th>Disposition</th><th>Status</th><th>Explanation</th><th>Human gate</th></tr>${rows}</table>`;
+  const audit = await (await fetch(`/api/audit/${currentRun}`)).json();
+  document.getElementById('audit').textContent =
+    audit.events.map(e => `#${e.seq} ${e.at} ${e.claim_id} [${e.stage}] ${e.detail}`).join('\n');
+}
+
+async function decide(claimId, action) {
+  const res = await fetch(`/api/claims/${claimId}/${action}`, { method: 'POST' });
+  const body = await res.json();
+  document.getElementById('out').textContent =
+    `${action} ${claimId} -> HTTP ${res.status} ${JSON.stringify(body)}`;
+  await refresh();
+}
+
+document.getElementById('runBtn').onclick = async () => {
+  const res = await fetch('/api/runs/sample', { method: 'POST' });
+  const body = await res.json();
+  currentRun = body.run_id;
+  document.getElementById('out').textContent = `started ${JSON.stringify(body)}`;
+  await refresh();
+};
+document.getElementById('smokeBtn').onclick = async () => {
+  document.getElementById('out').textContent = 'running eval smoke (builds an isolated service)…';
+  const res = await fetch('/api/evals/smoke');
+  document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
+};
+document.getElementById('graphBtn').onclick = async () => {
+  const res = await fetch('/api/graph');
+  document.getElementById('out').textContent = await res.text();
+};
+</script>
+</body>
+</html>

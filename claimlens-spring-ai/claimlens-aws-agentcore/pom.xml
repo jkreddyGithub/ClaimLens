@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.claimlens</groupId>
+        <artifactId>claimlens-spring-ai</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>claimlens-aws-agentcore</artifactId>
+    <name>ClaimLens AWS — Bedrock AgentCore Adapter</name>
+    <description>AgentRuntimePort via AWS SDK for Java v2 Bedrock AgentCore (InvokeAgentRuntime). Inert until a runtime ARN is configured.</description>
+    <dependencies>
+        <dependency>
+            <groupId>com.claimlens</groupId>
+            <artifactId>claimlens-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>bedrockagentcore</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>apache-client</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

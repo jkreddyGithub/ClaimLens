@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.claimlens</groupId>
+        <artifactId>claimlens-spring-ai</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>claimlens-agents-langgraph</artifactId>
+    <name>ClaimLens Agents — LangGraph4j Orchestration</name>
+    <description>TriagePipeline as a LangGraph4j StateGraph: intake → enrich → validate → review → approval gate, with approval re-entering at the action node and a fingerprint-bound human gate in the service layer.</description>
+    <dependencies>
+        <dependency>
+            <groupId>com.claimlens</groupId>
+            <artifactId>claimlens-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.bsc.langgraph4j</groupId>
+            <artifactId>langgraph4j-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

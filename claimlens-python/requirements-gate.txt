@@ -1,0 +1,5 @@
+# Eval-gate dependency — install AFTER the main requirements (see README).
+# deepeval 4.3.4 requires click<8.4, which no joint resolution can combine
+# with huggingface-hub>=1.31 (click>=8.4.2); installed second, pip sets
+# click 8.3.x. huggingface-hub uses click only for its CLI.
+deepeval==4.3.4

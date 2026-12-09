@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: claimlens
+  ai:
+    mcp:
+      client:
+        # No MCP server is bundled; enable and point at one to let the model
+        # call external MCP tools in addition to the built-in @Tool beans.
+        enabled: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+# ClaimLens provider selection. The pipeline is model-agnostic:
+#   stub    — deterministic offline ChatModel (default; no keys, no network)
+#   ollama  — local model via Spring AI Ollama
+#   bedrock — Amazon Bedrock Converse via Spring AI (AWS credentials required)
+claimlens:
+  ai:
+    provider: stub
+    ollama:
+      base-url: http://localhost:11434
+      model: llama3.1
+    bedrock:
+      region: us-east-1
+      model: us.anthropic.claude-sonnet-4-20250514-v1:0
+
+logging:
+  level:
+    com.claimlens: INFO
+    org.springframework.ai: INFO

@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+*.egg-info
+.git
+.specify
+specs
+docs
+README.md
+DESIGN.md
+.bedrock_agentcore.yaml
